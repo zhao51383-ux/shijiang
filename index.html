@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="description" content="统编小学语文五、六年级课文随机抽题，可计时模拟试讲，用于教师职称评定面试准备。">
+<meta property="og:title" content="教师职称评定面试抽题与试讲练习">
+<meta property="og:description" content="统编小学语文五、六年级课文随机抽题，可计时模拟试讲。打开即可使用，无需登录。">
+<title>教师职称评定面试抽题与试讲练习</title>
+<style>
+:root{
+  --bg:#f6f1e8;
+  --paper:#fffcf7;
+  --ink:#1c1915;
+  --muted:#5c564c;
+  --line:#d9d0c3;
+  --accent:#8b3a2a;
+  --accent-hover:#6e2d21;
+  --accent-soft:#f3e4de;
+  --ok:#215c3a;
+  --ok-bg:#e6f3ea;
+  --warn:#8a4b00;
+  --warn-bg:#fbecd4;
+  --time-up:#8b1e1e;
+  --time-up-bg:#f8e4e4;
+  --chip:#eee8de;
+  --shadow:0 1px 2px rgba(28,25,21,.06),0 8px 24px rgba(28,25,21,.06);
+  --radius:14px;
+  --safe-top:env(safe-area-inset-top,0px);
+  --safe-bot:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+  line-height:1.55;font-size:16px}
+body{padding:calc(16px + var(--safe-top)) 16px calc(28px + var(--safe-bot));}
+.wrap{max-width:640px;margin:0 auto}
+header{margin-bottom:16px}
+h1{font-size:1.28rem;font-weight:700;letter-spacing:.02em;margin:0 0 8px;line-height:1.35}
+.sub{color:var(--muted);font-size:.9rem;margin:0}
+.note{margin:12px 0 0;padding:10px 12px;background:var(--paper);border:1px solid var(--line);border-radius:10px;color:var(--muted);font-size:.82rem}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin-top:14px}
+.card h2{font-size:1rem;margin:0 0 12px;font-weight:650}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:#fff}
+.seg button{appearance:none;border:0;background:transparent;color:var(--ink);padding:10px 14px;font-size:.9rem;min-height:44px;cursor:pointer;font-family:inherit}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#fff;font-weight:600}
+.btn{appearance:none;border:0;border-radius:999px;padding:12px 18px;min-height:46px;font-size:1rem;font-family:inherit;cursor:pointer;font-weight:600}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:active{background:var(--accent-hover)}
+.btn-ghost{background:#fff;color:var(--ink);border:1px solid var(--line);font-weight:500}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.meta{margin-top:10px;color:var(--muted);font-size:.85rem}
+.title-block{margin-top:4px}
+.lesson-title{font-size:1.55rem;font-weight:700;line-height:1.3;margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chip{display:inline-block;padding:4px 10px;border-radius:999px;background:var(--chip);font-size:.8rem;color:var(--ink)}
+.chip.accent{background:var(--accent-soft);color:var(--accent)}
+.dl{display:grid;grid-template-columns:4.5em 1fr;gap:8px 10px;font-size:.95rem}
+.dl dt{color:var(--muted);padding-top:1px}
+.dl dd{margin:0}
+.pieces{color:var(--muted);font-size:.9rem;margin-top:8px}
+.timer-display{font-variant-numeric:tabular-nums;font-size:3rem;font-weight:700;letter-spacing:.04em;text-align:center;line-height:1;margin:8px 0 14px;font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+.timer-display.warn{color:var(--warn)}
+.timer-display.up{color:var(--time-up)}
+.banner{display:none;margin:0 0 12px;padding:10px 12px;border-radius:10px;font-weight:650;text-align:center}
+.banner.show{display:block}
+.banner.up{background:var(--time-up-bg);color:var(--time-up)}
+.banner.ok{background:var(--ok-bg);color:var(--ok)}
+.banner.warn{background:var(--warn-bg);color:var(--warn)}
+.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{position:relative;padding:8px 0 8px 2.1em;border-top:1px dashed var(--line);font-size:.95rem}
+.steps li:first-child{border-top:0}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:10px;width:1.5em;height:1.5em;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-size:.75rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+.steps li b{display:block;margin-bottom:2px}
+.steps li span{color:var(--muted);font-size:.88rem}
+.hist{list-style:none;margin:0;padding:0}
+.hist li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:.9rem}
+.hist li:first-child{border-top:0}
+.hist .t{color:var(--muted);flex:0 0 auto;font-variant-numeric:tabular-nums;font-size:.8rem}
+footer{margin-top:18px;color:var(--muted);font-size:.78rem}
+footer p{margin:0 0 8px}
+.empty{color:var(--muted);text-align:center;padding:18px 8px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>教师职称评定面试抽题与试讲练习</h1>
+    <p class="sub">教材为现行统编小学语文（人民教育出版社出版）五、六年级。本页只提供课题、单元和语文要素，不含课文正文。</p>
+    <p class="note">五上、六上按 2026 年秋季启用的修订版目录收录；五下、六下按 2019 年 12 月第 1 版（2026 年春季使用）完整目录收录。2027 年春季五下可能继续调整，请以学校课本为准。未将习作、口语交际、语文园地、快乐读书吧、习作例文、综合性学习和古诗词诵读列入题库。</p>
+  </header>
+
+  <section class="card" aria-labelledby="draw-heading">
+    <h2 id="draw-heading">抽题</h2>
+    <div class="row" style="margin-bottom:12px">
+      <div class="seg" role="group" aria-label="抽题范围">
+        <button type="button" id="f5" aria-pressed="false">只抽五年级</button>
+        <button type="button" id="f6" aria-pressed="false">只抽六年级</button>
+        <button type="button" id="f56" aria-pressed="true">五六年级混合</button>
+      </div>
+    </div>
+    <div class="row">
+      <button type="button" class="btn btn-primary" id="btn-draw">随机抽题</button>
+      <button type="button" class="btn btn-ghost" id="btn-again">再抽一题</button>
+    </div>
+    <p class="meta" id="pool-meta"></p>
+    <div class="banner warn" id="exhausted" role="status"></div>
+  </section>
+
+  <section class="card" id="result-card">
+    <h2>试讲题目</h2>
+    <div id="result-empty" class="empty">点击“随机抽题”，抽出一篇课文后开始计时试讲。</div>
+    <div id="result-body" class="hidden">
+      <div class="title-block">
+        <p class="lesson-title" id="ls-title"></p>
+        <div class="chips" id="ls-chips"></div>
+      </div>
+      <dl class="dl">
+        <dt>单元</dt><dd id="ls-unit"></dd>
+        <dt>语文要素</dt><dd id="ls-el"></dd>
+      </dl>
+      <p class="pieces" id="ls-pieces"></p>
+    </div>
+  </section>
+
+  <section class="card hidden" id="timer-card">
+    <h2>试讲计时</h2>
+    <div class="row" style="margin-bottom:8px">
+      <div class="seg" role="group" aria-label="试讲时长">
+        <button type="button" id="d3" aria-pressed="true">3 分钟</button>
+        <button type="button" id="d5" aria-pressed="false">5 分钟</button>
+      </div>
+    </div>
+    <div class="timer-display" id="clock" aria-live="polite">03:00</div>
+    <div class="banner up" id="timeup" role="alert">时间到。可以对照下方结构，回想刚才各环节是否清楚、是否扣住语文要素。</div>
+    <div class="row">
+      <button type="button" class="btn btn-primary" id="btn-start">开始</button>
+      <button type="button" class="btn btn-ghost" id="btn-pause">暂停</button>
+      <button type="button" class="btn btn-ghost" id="btn-reset">重置</button>
+    </div>
+  </section>
+
+  <section class="card hidden" id="tip-card">
+    <h2>试讲结构提示</h2>
+    <p class="meta" style="margin-top:0;margin-bottom:8px">通用教学框架，可按体裁微调。请依据课本自行准备内容，这里不提供课文正文或现成教案。</p>
+    <ol class="steps" id="tips"></ol>
+  </section>
+
+  <section class="card">
+    <h2>抽题记录</h2>
+    <p class="meta" style="margin-top:0;margin-bottom:10px">已抽过的题目会保存在本机（这个浏览器），短时间内避免重复。换手机或清理微信缓存后记录可能消失。</p>
+    <div class="row" style="margin-bottom:10px">
+      <button type="button" class="btn btn-ghost" id="btn-clear">清空记录，重新循环</button>
+    </div>
+    <div class="banner ok" id="cleared">记录已清空，可以重新抽题。</div>
+    <ul class="hist" id="hist"></ul>
+    <p class="empty" id="hist-empty">还没有抽题记录。</p>
+  </section>
+
+  <footer>
+    <p>使用说明：在手机浏览器或微信里打开本页即可抽题、计时试讲。把这个网页链接转发到微信聊天或收藏，对方点开就能用，不必安装，也不用登录。抽题记录只保存在各自手机上。</p>
+    <p>题库覆盖精读和略读课文。五年级下册第三单元、六年级下册第六单元为综合性学习，没有列入抽题课文。</p>
+  </footer>
+</div>
+<script>
+const LESSONS = [{"id":"5a-01","title":"桂花雨","vol":"五上","grade":5,"unit":1,"unitName":"万物有灵","el":"初步体会文章借助具体事物表达的思想感情。","type":"lyric","read":"精读"},{"id":"5a-02","title":"落花生","vol":"五上","grade":5,"unit":1,"unitName":"万物有灵","el":"初步体会文章借助具体事物表达的思想感情。","type":"narrative","read":"精读"},{"id":"5a-03","title":"珍珠鸟","vol":"五上","grade":5,"unit":1,"unitName":"万物有灵","el":"初步体会文章借助具体事物表达的思想感情。","type":"lyric","read":"略读"},{"id":"5a-04","title":"冀中的地道战","vol":"五上","grade":5,"unit":2,"unitName":"提高阅读的速度","el":"学习提高阅读速度的方法。","type":"narrative","read":"精读"},{"id":"5a-05","title":"将相和","vol":"五上","grade":5,"unit":2,"unitName":"提高阅读的速度","el":"学习提高阅读速度的方法。","type":"narrative","read":"精读"},{"id":"5a-06","title":"什么比猎豹的速度更快","vol":"五上","grade":5,"unit":2,"unitName":"提高阅读的速度","el":"学习提高阅读速度的方法。","type":"expository","read":"精读"},{"id":"5a-07","title":"“诺曼底号”遇难记","vol":"五上","grade":5,"unit":2,"unitName":"提高阅读的速度","el":"学习提高阅读速度的方法。","type":"narrative","read":"精读"},{"id":"5a-08","title":"猎人海力布","vol":"五上","grade":5,"unit":3,"unitName":"民间故事","el":"了解课文内容，创造性地复述故事。","type":"folklore","read":"精读"},{"id":"5a-09","title":"牛郎织女（一）","vol":"五上","grade":5,"unit":3,"unitName":"民间故事","el":"了解课文内容，创造性地复述故事。","type":"folklore","read":"精读"},{"id":"5a-10","title":"牛郎织女（二）","vol":"五上","grade":5,"unit":3,"unitName":"民间故事","el":"了解课文内容，创造性地复述故事。","type":"folklore","read":"略读"},{"id":"5a-11","title":"古诗三首","vol":"五上","grade":5,"unit":4,"unitName":"责任担当","el":"结合查找的资料，体会课文表达的思想感情。","type":"poem","read":"精读","pieces":["示儿","题临安邸","己亥杂诗"]},{"id":"5a-12","title":"少年中国说（节选）","vol":"五上","grade":5,"unit":4,"unitName":"责任担当","el":"结合查找的资料，体会课文表达的思想感情。","type":"classical","read":"精读"},{"id":"5a-13","title":"圆明园的毁灭","vol":"五上","grade":5,"unit":4,"unitName":"责任担当","el":"结合查找的资料，体会课文表达的思想感情。","type":"narrative","read":"精读"},{"id":"5a-14","title":"梅兰芳蓄须明志","vol":"五上","grade":5,"unit":4,"unitName":"责任担当","el":"结合查找的资料，体会课文表达的思想感情。","type":"narrative","read":"略读"},{"id":"5a-15","title":"太阳","vol":"五上","grade":5,"unit":5,"unitName":"介绍事物","el":"阅读简单的说明性文章，了解基本的说明方法。","type":"expository","read":"精读"},{"id":"5a-16","title":"金字塔","vol":"五上","grade":5,"unit":5,"unitName":"介绍事物","el":"阅读简单的说明性文章，了解基本的说明方法。","type":"expository","read":"精读"},{"id":"5a-17","title":"慈母情深","vol":"五上","grade":5,"unit":6,"unitName":"舐犊情深","el":"注意体会作者描写的场景、细节中蕴含的感情。","type":"narrative","read":"精读"},{"id":"5a-18","title":"父爱之舟","vol":"五上","grade":5,"unit":6,"unitName":"舐犊情深","el":"注意体会作者描写的场景、细节中蕴含的感情。","type":"narrative","read":"精读"},{"id":"5a-19","title":"航天员写给孩子的信","vol":"五上","grade":5,"unit":6,"unitName":"舐犊情深","el":"注意体会作者描写的场景、细节中蕴含的感情。","type":"narrative","read":"略读"},{"id":"5a-20","title":"古诗三首","vol":"五上","grade":5,"unit":7,"unitName":"自然画卷","el":"运用多种方法品味文章语言，记录阅读感受。","type":"poem","read":"精读","pieces":["山居秋暝","枫桥夜泊","早春呈水部张十八员外"]},{"id":"5a-21","title":"第一场雪","vol":"五上","grade":5,"unit":7,"unitName":"自然画卷","el":"运用多种方法品味文章语言，记录阅读感受。","type":"lyric","read":"精读"},{"id":"5a-22","title":"白鹭","vol":"五上","grade":5,"unit":7,"unitName":"自然画卷","el":"运用多种方法品味文章语言，记录阅读感受。","type":"lyric","read":"精读"},{"id":"5a-23","title":"古人谈读书","vol":"五上","grade":5,"unit":8,"unitName":"读书明智","el":"根据需要梳理信息，把握内容要点。","type":"classical","read":"精读"},{"id":"5a-24","title":"忆读书","vol":"五上","grade":5,"unit":8,"unitName":"读书明智","el":"根据需要梳理信息，把握内容要点。","type":"narrative","read":"精读"},{"id":"5a-25","title":"走遍天下书为侣","vol":"五上","grade":5,"unit":8,"unitName":"读书明智","el":"根据需要梳理信息，把握内容要点。","type":"narrative","read":"略读"},{"id":"5b-01","title":"古诗三首","vol":"五下","grade":5,"unit":1,"unitName":"童年往事","el":"体会课文表达的思想感情。","type":"poem","read":"精读","pieces":["四时田园杂兴（其三十一）","稚子弄冰","村晚"]},{"id":"5b-02","title":"祖父的园子","vol":"五下","grade":5,"unit":1,"unitName":"童年往事","el":"体会课文表达的思想感情。","type":"lyric","read":"精读"},{"id":"5b-03","title":"月是故乡明","vol":"五下","grade":5,"unit":1,"unitName":"童年往事","el":"体会课文表达的思想感情。","type":"lyric","read":"略读"},{"id":"5b-04","title":"梅花魂","vol":"五下","grade":5,"unit":1,"unitName":"童年往事","el":"体会课文表达的思想感情。","type":"narrative","read":"略读"},{"id":"5b-05","title":"草船借箭","vol":"五下","grade":5,"unit":2,"unitName":"古典名著之旅","el":"初步学习阅读古典名著的方法。","type":"novel","read":"精读"},{"id":"5b-06","title":"景阳冈","vol":"五下","grade":5,"unit":2,"unitName":"古典名著之旅","el":"初步学习阅读古典名著的方法。","type":"novel","read":"精读"},{"id":"5b-07","title":"猴王出世","vol":"五下","grade":5,"unit":2,"unitName":"古典名著之旅","el":"初步学习阅读古典名著的方法。","type":"novel","read":"略读"},{"id":"5b-08","title":"红楼春趣","vol":"五下","grade":5,"unit":2,"unitName":"古典名著之旅","el":"初步学习阅读古典名著的方法。","type":"novel","read":"略读"},{"id":"5b-09","title":"古诗三首","vol":"五下","grade":5,"unit":4,"unitName":"家国情怀","el":"通过课文中动作、语言、神态的描写，体会人物的内心。","type":"poem","read":"精读","pieces":["从军行","秋夜将晓出篱门迎凉有感","闻官军收河南河北"]},{"id":"5b-10","title":"青山处处埋忠骨","vol":"五下","grade":5,"unit":4,"unitName":"家国情怀","el":"通过课文中动作、语言、神态的描写，体会人物的内心。","type":"narrative","read":"精读"},{"id":"5b-11","title":"军神","vol":"五下","grade":5,"unit":4,"unitName":"家国情怀","el":"通过课文中动作、语言、神态的描写，体会人物的内心。","type":"narrative","read":"精读"},{"id":"5b-12","title":"清贫","vol":"五下","grade":5,"unit":4,"unitName":"家国情怀","el":"通过课文中动作、语言、神态的描写，体会人物的内心。","type":"narrative","read":"略读"},{"id":"5b-13","title":"人物描写一组","vol":"五下","grade":5,"unit":5,"unitName":"描写人物","el":"学习描写人物的基本方法。","type":"character","read":"精读","pieces":["摔跤","他像一棵挺脱的树","两茎灯草"]},{"id":"5b-14","title":"刷子李","vol":"五下","grade":5,"unit":5,"unitName":"描写人物","el":"学习描写人物的基本方法。","type":"narrative","read":"精读"},{"id":"5b-15","title":"自相矛盾","vol":"五下","grade":5,"unit":6,"unitName":"思维的火花","el":"了解人物的思维过程，加深对课文的理解。","type":"classical","read":"精读"},{"id":"5b-16","title":"田忌赛马","vol":"五下","grade":5,"unit":6,"unitName":"思维的火花","el":"了解人物的思维过程，加深对课文的理解。","type":"narrative","read":"精读"},{"id":"5b-17","title":"跳水","vol":"五下","grade":5,"unit":6,"unitName":"思维的火花","el":"了解人物的思维过程，加深对课文的理解。","type":"narrative","read":"精读"},{"id":"5b-18","title":"威尼斯的小艇","vol":"五下","grade":5,"unit":7,"unitName":"异域风情","el":"体会景物的静态美和动态美。","type":"lyric","read":"精读"},{"id":"5b-19","title":"牧场之国","vol":"五下","grade":5,"unit":7,"unitName":"异域风情","el":"体会景物的静态美和动态美。","type":"lyric","read":"精读"},{"id":"5b-20","title":"金字塔","vol":"五下","grade":5,"unit":7,"unitName":"异域风情","el":"体会景物的静态美和动态美。","type":"expository","read":"略读","pieces":["金字塔夕照","不可思议的金字塔"]},{"id":"5b-21","title":"杨氏之子","vol":"五下","grade":5,"unit":8,"unitName":"幽默和风趣","el":"感受课文风趣的语言。","type":"classical","read":"精读"},{"id":"5b-22","title":"手指","vol":"五下","grade":5,"unit":8,"unitName":"幽默和风趣","el":"感受课文风趣的语言。","type":"lyric","read":"精读"},{"id":"5b-23","title":"童年的发现","vol":"五下","grade":5,"unit":8,"unitName":"幽默和风趣","el":"感受课文风趣的语言。","type":"narrative","read":"略读"},{"id":"6a-01","title":"草原","vol":"六上","grade":6,"unit":1,"unitName":"触摸自然","el":"阅读时能从所读的内容想开去。","type":"lyric","read":"精读"},{"id":"6a-02","title":"丁香结","vol":"六上","grade":6,"unit":1,"unitName":"触摸自然","el":"阅读时能从所读的内容想开去。","type":"lyric","read":"精读"},{"id":"6a-03","title":"古诗词三首","vol":"六上","grade":6,"unit":1,"unitName":"触摸自然","el":"阅读时能从所读的内容想开去。","type":"poem","read":"精读","pieces":["宿建德江","六月二十七日望湖楼醉书","西江月·夜行黄沙道中"]},{"id":"6a-04","title":"七律·长征","vol":"六上","grade":6,"unit":2,"unitName":"革命岁月","el":"了解文章是怎样点面结合写场面的。","type":"poem","read":"精读"},{"id":"6a-05","title":"狼牙山五壮士","vol":"六上","grade":6,"unit":2,"unitName":"革命岁月","el":"了解文章是怎样点面结合写场面的。","type":"narrative","read":"精读"},{"id":"6a-06","title":"开国大典","vol":"六上","grade":6,"unit":2,"unitName":"革命岁月","el":"了解文章是怎样点面结合写场面的。","type":"narrative","read":"精读"},{"id":"6a-07","title":"我的战友邱少云","vol":"六上","grade":6,"unit":2,"unitName":"革命岁月","el":"了解文章是怎样点面结合写场面的。","type":"narrative","read":"精读"},{"id":"6a-08","title":"竹节人","vol":"六上","grade":6,"unit":3,"unitName":"有目的地阅读","el":"根据不同的阅读目的，选用恰当的阅读方法。","type":"narrative","read":"精读"},{"id":"6a-09","title":"宇宙生命之谜","vol":"六上","grade":6,"unit":3,"unitName":"有目的地阅读","el":"根据不同的阅读目的，选用恰当的阅读方法。","type":"expository","read":"精读"},{"id":"6a-10","title":"故宫博物院","vol":"六上","grade":6,"unit":3,"unitName":"有目的地阅读","el":"根据不同的阅读目的，选用恰当的阅读方法。","type":"expository","read":"略读"},{"id":"6a-11","title":"桥","vol":"六上","grade":6,"unit":4,"unitName":"小说","el":"读小说，注意情节、环境，感受人物形象。","type":"novel","read":"精读"},{"id":"6a-12","title":"穷人","vol":"六上","grade":6,"unit":4,"unitName":"小说","el":"读小说，注意情节、环境，感受人物形象。","type":"novel","read":"精读"},{"id":"6a-13","title":"金色的鱼钩","vol":"六上","grade":6,"unit":4,"unitName":"小说","el":"读小说，注意情节、环境，感受人物形象。","type":"novel","read":"略读"},{"id":"6a-14","title":"灯光","vol":"六上","grade":6,"unit":5,"unitName":"围绕中心意思写","el":"体会文章是怎样围绕中心意思来写的。","type":"narrative","read":"精读"},{"id":"6a-15","title":"盼","vol":"六上","grade":6,"unit":5,"unitName":"围绕中心意思写","el":"体会文章是怎样围绕中心意思来写的。","type":"narrative","read":"精读"},{"id":"6a-16","title":"只有一个地球","vol":"六上","grade":6,"unit":6,"unitName":"保护家园","el":"抓住关键句，把握文章的主要观点。","type":"argument","read":"精读"},{"id":"6a-17","title":"青山不老","vol":"六上","grade":6,"unit":6,"unitName":"保护家园","el":"抓住关键句，把握文章的主要观点。","type":"narrative","read":"略读"},{"id":"6a-18","title":"三黑和土地","vol":"六上","grade":6,"unit":6,"unitName":"保护家园","el":"抓住关键句，把握文章的主要观点。","type":"lyric","read":"略读"},{"id":"6a-19","title":"古诗三首","vol":"六上","grade":6,"unit":6,"unitName":"保护家园","el":"抓住关键句，把握文章的主要观点。","type":"poem","read":"精读","pieces":["浪淘沙（其一）","江南春","书湖阴先生壁"]},{"id":"6a-20","title":"文言文二则","vol":"六上","grade":6,"unit":7,"unitName":"探索发现","el":"综合运用多种方法，把握文章的主要内容。","type":"classical","read":"精读","pieces":["两小儿辩日","曹冲称象"]},{"id":"6a-21","title":"表里的生物","vol":"六上","grade":6,"unit":7,"unitName":"探索发现","el":"综合运用多种方法，把握文章的主要内容。","type":"narrative","read":"精读"},{"id":"6a-22","title":"他们那时候多有趣啊","vol":"六上","grade":6,"unit":7,"unitName":"探索发现","el":"综合运用多种方法，把握文章的主要内容。","type":"novel","read":"略读"},{"id":"6a-23","title":"少年闰土","vol":"六上","grade":6,"unit":8,"unitName":"走近鲁迅","el":"借助相关资料，理解课文主要内容。","type":"narrative","read":"精读"},{"id":"6a-24","title":"好的故事","vol":"六上","grade":6,"unit":8,"unitName":"走近鲁迅","el":"借助相关资料，理解课文主要内容。","type":"lyric","read":"精读"},{"id":"6a-25","title":"我的伯父鲁迅先生","vol":"六上","grade":6,"unit":8,"unitName":"走近鲁迅","el":"借助相关资料，理解课文主要内容。","type":"narrative","read":"略读"},{"id":"6a-26","title":"有的人——纪念鲁迅有感","vol":"六上","grade":6,"unit":8,"unitName":"走近鲁迅","el":"借助相关资料，理解课文主要内容。","type":"poem","read":"略读"},{"id":"6b-01","title":"北京的春节","vol":"六下","grade":6,"unit":1,"unitName":"民风民俗","el":"阅读时，分清内容的主次，体会作者是如何详写主要部分的。","type":"lyric","read":"精读"},{"id":"6b-02","title":"腊八粥","vol":"六下","grade":6,"unit":1,"unitName":"民风民俗","el":"阅读时，分清内容的主次，体会作者是如何详写主要部分的。","type":"narrative","read":"精读"},{"id":"6b-03","title":"古诗三首","vol":"六下","grade":6,"unit":1,"unitName":"民风民俗","el":"阅读时，分清内容的主次，体会作者是如何详写主要部分的。","type":"poem","read":"精读","pieces":["寒食","迢迢牵牛星","十五夜望月"]},{"id":"6b-04","title":"藏戏","vol":"六下","grade":6,"unit":1,"unitName":"民风民俗","el":"阅读时，分清内容的主次，体会作者是如何详写主要部分的。","type":"expository","read":"略读"},{"id":"6b-05","title":"鲁滨逊漂流记（节选）","vol":"六下","grade":6,"unit":2,"unitName":"外国文学名著","el":"了解作品梗概，把握名著的主要内容，就感受深刻的人物和情节交流感受。","type":"novel","read":"精读"},{"id":"6b-06","title":"骑鹅旅行记（节选）","vol":"六下","grade":6,"unit":2,"unitName":"外国文学名著","el":"了解作品梗概，把握名著的主要内容，就感受深刻的人物和情节交流感受。","type":"novel","read":"略读"},{"id":"6b-07","title":"汤姆·索亚历险记（节选）","vol":"六下","grade":6,"unit":2,"unitName":"外国文学名著","el":"了解作品梗概，把握名著的主要内容，就感受深刻的人物和情节交流感受。","type":"novel","read":"略读"},{"id":"6b-08","title":"匆匆","vol":"六下","grade":6,"unit":3,"unitName":"真情表达","el":"体会文章是怎样表达情感的。","type":"lyric","read":"精读"},{"id":"6b-09","title":"那个星期天","vol":"六下","grade":6,"unit":3,"unitName":"真情表达","el":"体会文章是怎样表达情感的。","type":"narrative","read":"精读"},{"id":"6b-10","title":"古诗三首","vol":"六下","grade":6,"unit":4,"unitName":"理想信念","el":"阅读时，关注神态、言行的描写，体会人物品质。","type":"poem","read":"精读","pieces":["马诗","石灰吟","竹石"]},{"id":"6b-11","title":"十六年前的回忆","vol":"六下","grade":6,"unit":4,"unitName":"理想信念","el":"阅读时，关注神态、言行的描写，体会人物品质。","type":"narrative","read":"精读"},{"id":"6b-12","title":"为人民服务","vol":"六下","grade":6,"unit":4,"unitName":"理想信念","el":"阅读时，关注神态、言行的描写，体会人物品质。","type":"argument","read":"精读"},{"id":"6b-13","title":"董存瑞舍身炸暗堡","vol":"六下","grade":6,"unit":4,"unitName":"理想信念","el":"阅读时，关注神态、言行的描写，体会人物品质。","type":"narrative","read":"略读"},{"id":"6b-14","title":"文言文二则","vol":"六下","grade":6,"unit":5,"unitName":"科学精神","el":"体会用具体事例说明观点的方法。","type":"classical","read":"精读","pieces":["学弈","两小儿辩日"]},{"id":"6b-15","title":"真理诞生于一百个问号之后","vol":"六下","grade":6,"unit":5,"unitName":"科学精神","el":"体会用具体事例说明观点的方法。","type":"argument","read":"精读"},{"id":"6b-16","title":"表里的生物","vol":"六下","grade":6,"unit":5,"unitName":"科学精神","el":"体会用具体事例说明观点的方法。","type":"narrative","read":"精读"},{"id":"6b-17","title":"他们那时候多有趣啊","vol":"六下","grade":6,"unit":5,"unitName":"科学精神","el":"体会用具体事例说明观点的方法。","type":"novel","read":"略读"}];
+const STORE_KEY = "zj-shijiang-draw-v1";
+const TIPS = {
+  poem: [
+    ["导入","用课题、作者或相关情境短引入，点明本课是古诗词学习，时间宜短。"],
+    ["初读感知","带领学生读准字音、读出节奏，整体说说诗写了什么。"],
+    ["品读悟情","抓住关键字词或意象，体会情感或画面，并与本单元语文要素对接。"],
+    ["小结拓展","回顾学法，可安排背诵或简要迁移，不展开新的大环节。"]
+  ],
+  classical: [
+    ["导入","由课题或相关背景简洁引入，明确学习任务。"],
+    ["读通课文","读准字音和停顿，疏通关键词句，把握大意。"],
+    ["体会运用","围绕语文要素，体会表达或其中的事理、形象，避免逐字翻译占满时间。"],
+    ["小结","归纳学法或启示，收束试讲。"]
+  ],
+  lyric: [
+    ["导入","用画面、题目或生活经验引入，激发进入文本的兴趣。"],
+    ["整体感知","初读后把握主要内容或情感基调。"],
+    ["品味语言","抓住重点句段，体会景物、事物或细节中的情感与表达，落实语文要素。"],
+    ["小结","回扣感情或写法，简洁收尾。"]
+  ],
+  narrative: [
+    ["导入","由题目、人物或事件引入，提出本课学习任务。"],
+    ["初读梳理","理清事情的前因后果或主要内容。"],
+    ["重点新授","抓住关键场面、细节、语言或人物表现，落实本单元语文要素。"],
+    ["小结","概括收获，可点出写法或情感，不另起炉灶。"]
+  ],
+  expository: [
+    ["导入","出示说明对象，明确“读懂一种事物/事理”的任务。"],
+    ["整体把握","了解文章介绍了哪些方面，理清说明顺序。"],
+    ["认识方法","找出关键语句，体会说明方法及其作用，对应语文要素。"],
+    ["小结","归纳阅读说明性文章的基本方法。"]
+  ],
+  novel: [
+    ["导入","简介这篇课文出自哪类作品，提出阅读任务。"],
+    ["梳理情节","抓住起因、发展、高潮或结局，把握主要内容。"],
+    ["感受形象","结合环境、情节和人物言行，体会人物形象，落实语文要素。"],
+    ["小结","总结阅读这类作品的方法，可点到整本书阅读，但不必展开。"]
+  ],
+  folklore: [
+    ["导入","唤起学生对民间故事的已有经验，明确学习任务。"],
+    ["把握内容","理清故事情节和人物关系。"],
+    ["创造性复述或体会","围绕语文要素，尝试换口吻、补细节或抓住故事特点来讲，注意合理想象。"],
+    ["小结","归纳民间故事的特点或复述方法。"]
+  ],
+  argument: [
+    ["导入","由课题或一个相关问题引入，明确“把握观点”的任务。"],
+    ["找出观点","抓住关键句，明确文章的主要看法。"],
+    ["认识论证","看看作者用哪些具体事例或材料来说明观点，落实语文要素。"],
+    ["小结","归纳“抓关键句、用事实说理”的阅读方法。"]
+  ],
+  character: [
+    ["导入","说明本课是一组人物描写，明确比较阅读、学习写法的任务。"],
+    ["分片阅读","快速把握各片段写了谁、抓住了什么特点。"],
+    ["领悟写法","比较外貌、动作、语言等描写如何写出人物特点，落实语文要素。"],
+    ["小结","归纳描写人物的基本方法，为习作做准备，但试讲中不必写成完整习作课。"]
+  ]
+};
+const TIPS_SKEIM = [
+  ["用好学习提示","略读课文重在迁移精读中学到的方法，导入后直接给出清晰的自学任务。"],
+  ["自学与交流","学生按任务阅读、圈画、思考，教师组织交流，及时点拨与语文要素相关的发现。"],
+  ["收束提升","简要归纳方法或收获即可，不宜再按精读课层层讲析。"]
+];
+
+function loadStore(){
+  try{
+    const raw = localStorage.getItem(STORE_KEY);
+    if(!raw) return {ids:[], records:[]};
+    const d = JSON.parse(raw);
+    return {ids: Array.isArray(d.ids)?d.ids:[], records: Array.isArray(d.records)?d.records:[]};
+  }catch(e){ return {ids:[], records:[]}; }
+}
+function saveStore(s){
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(s)); }
+  catch(e){ /* 隐私模式等可能无法写入 */ }
+}
+
+let filter = "56";
+let store = loadStore();
+let current = null;
+let duration = 180;
+let remain = 180;
+let ticking = false;
+let tickId = 0;
+let lastTick = 0;
+let audioCtx = null;
+
+const $ = (id)=>document.getElementById(id);
+
+function setPressed(ids, on){
+  ids.forEach(([el,val])=>{ $(el).setAttribute("aria-pressed", val===on ? "true":"false"); });
+}
+
+function pool(){
+  return LESSONS.filter(l => filter==="56" || (filter==="5" && l.grade===5) || (filter==="6" && l.grade===6));
+}
+function available(){
+  const p = pool();
+  const left = p.filter(l => !store.ids.includes(l.id));
+  return {all:p, left};
+}
+function updateMeta(){
+  const {all,left} = available();
+  const label = filter==="5"?"五年级":filter==="6"?"六年级":"五、六年级";
+  $("pool-meta").textContent = "当前范围：有效课文 "+all.length+" 篇，本轮还可抽 "+left.length+" 篇。";
+}
+
+function fmtTime(ts){
+  const d = new Date(ts);
+  const p = n=>String(n).padStart(2,"0");
+  return (d.getMonth()+1)+"月"+d.getDate()+"日 "+p(d.getHours())+":"+p(d.getMinutes());
+}
+function renderHist(){
+  const ul = $("hist");
+  ul.innerHTML = "";
+  const rec = store.records.slice().reverse();
+  $("hist-empty").style.display = rec.length ? "none" : "block";
+  rec.forEach(r=>{
+    const li = document.createElement("li");
+    const a = document.createElement("span");
+    a.textContent = r.vol+" · "+r.title+(r.read==="略读"?"（略读）":"");
+    const b = document.createElement("span");
+    b.className="t";
+    b.textContent = fmtTime(r.at);
+    li.appendChild(a); li.appendChild(b);
+    ul.appendChild(li);
+  });
+}
+
+function renderLesson(ls){
+  current = ls;
+  $("result-empty").classList.add("hidden");
+  $("result-body").classList.remove("hidden");
+  $("timer-card").classList.remove("hidden");
+  $("tip-card").classList.remove("hidden");
+  $("ls-title").textContent = ls.title;
+  const chips = $("ls-chips");
+  chips.innerHTML = "";
+  [["册次 "+ls.vol,false],[ls.read, ls.read==="略读"],["第"+ls.unit+"单元",false]].forEach(([t,acc])=>{
+    const s=document.createElement("span");
+    s.className = "chip"+(acc?" accent":"");
+    s.textContent=t; chips.appendChild(s);
+  });
+  $("ls-unit").textContent = ls.vol+" 第"+ls.unit+"单元（"+ls.unitName+"）";
+  $("ls-el").textContent = ls.el;
+  if(ls.pieces && ls.pieces.length){
+    $("ls-pieces").textContent = "本课篇目："+ls.pieces.join("、");
+    $("ls-pieces").style.display="block";
+  }else{
+    $("ls-pieces").textContent="";
+    $("ls-pieces").style.display="none";
+  }
+  const tips = $("tips");
+  tips.innerHTML="";
+  const list = TIPS[ls.type] || TIPS.narrative;
+  const used = ls.read==="略读"
+    ? [list[0], ...TIPS_SKEIM.slice(0,2), list[list.length-1]]
+    : list;
+  used.forEach(([h,d])=>{
+    const li=document.createElement("li");
+    const b=document.createElement("b"); b.textContent=h;
+    const sp=document.createElement("span"); sp.textContent=d;
+    li.appendChild(b); li.appendChild(sp); tips.appendChild(li);
+  });
+}
+
+function draw(){
+  unlockAudio();
+  const {left, all} = available();
+  $("exhausted").classList.remove("show");
+  if(!left.length){
+    $("exhausted").textContent = "这个范围内的课文都已抽过。可以清空记录后重新循环，或换一个范围再抽。";
+    $("exhausted").classList.add("show");
+    return;
+  }
+  const ls = left[Math.floor(Math.random()*left.length)];
+  store.ids.push(ls.id);
+  store.records.push({id:ls.id,title:ls.title,vol:ls.vol,read:ls.read,at:Date.now()});
+  saveStore(store);
+  renderLesson(ls);
+  resetTimer(false);
+  updateMeta();
+  renderHist();
+  $("cleared").classList.remove("show");
+}
+
+function clearHist(){
+  if(store.records.length && !confirm("确定清空抽题记录，重新开始循环吗？")) return;
+  store = {ids:[], records:[]};
+  saveStore(store);
+  updateMeta();
+  renderHist();
+  $("exhausted").classList.remove("show");
+  $("cleared").classList.add("show");
+}
+
+function clockText(sec){
+  const s = Math.max(0, Math.ceil(sec));
+  const m = Math.floor(s/60);
+  const r = s%60;
+  return String(m).padStart(2,"0")+":"+String(r).padStart(2,"0");
+}
+function paintClock(){
+  const el=$("clock");
+  el.textContent = clockText(remain);
+  el.className = "timer-display"+(remain<=0?" up": remain<=30?" warn":"");
+}
+function setDuration(sec){
+  duration = sec;
+  if(!ticking){ remain = sec; $("timeup").classList.remove("show"); paintClock(); }
+  $("d3").setAttribute("aria-pressed", sec===180?"true":"false");
+  $("d5").setAttribute("aria-pressed", sec===300?"true":"false");
+}
+function unlockAudio(){
+  try{
+    const AC = window.AudioContext||window.webkitAudioContext;
+    if(!AC) return;
+    if(!audioCtx) audioCtx = new AC();
+    if(audioCtx.state==="suspended") audioCtx.resume();
+  }catch(e){}
+}
+function beep(){
+  try{
+    if(!audioCtx) return;
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.type="sine"; o.frequency.value=880;
+    g.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.18, audioCtx.currentTime+0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime+0.7);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(); o.stop(audioCtx.currentTime+0.75);
+    setTimeout(()=>{
+      const o2=audioCtx.createOscillator(); const g2=audioCtx.createGain();
+      o2.type="sine"; o2.frequency.value=660;
+      g2.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+      g2.gain.exponentialRampToValueAtTime(0.16, audioCtx.currentTime+0.02);
+      g2.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime+0.8);
+      o2.connect(g2); g2.connect(audioCtx.destination);
+      o2.start(); o2.stop(audioCtx.currentTime+0.85);
+    }, 220);
+  }catch(e){}
+  try{ if(navigator.vibrate) navigator.vibrate([200,80,200]); }catch(e){}
+}
+function loop(now){
+  if(!ticking) return;
+  const dt = Math.min(0.1, (now-lastTick)/1000);
+  lastTick = now;
+  remain -= dt;
+  if(remain<=0){
+    remain=0; ticking=false; paintClock();
+    $("timeup").classList.add("show");
+    $("btn-start").textContent="开始";
+    beep();
+    return;
+  }
+  paintClock();
+  tickId = requestAnimationFrame(loop);
+}
+function startTimer(){
+  unlockAudio();
+  if(remain<=0) remain = duration;
+  if(ticking) return;
+  ticking = true;
+  lastTick = performance.now();
+  $("timeup").classList.remove("show");
+  $("btn-start").textContent="计时中";
+  tickId = requestAnimationFrame(loop);
+}
+function pauseTimer(){
+  ticking=false;
+  $("btn-start").textContent="继续";
+}
+function resetTimer(keepBanner){
+  ticking=false;
+  remain=duration;
+  paintClock();
+  $("btn-start").textContent="开始";
+  if(!keepBanner) $("timeup").classList.remove("show");
+}
+
+$("f5").onclick=()=>{filter="5"; setPressed([["f5","5"],["f6","5"],["f56","5"]], "5"); updateMeta();};
+$("f6").onclick=()=>{filter="6"; setPressed([["f5","6"],["f6","6"],["f56","6"]], "6"); updateMeta();};
+$("f56").onclick=()=>{filter="56"; setPressed([["f5","56"],["f6","56"],["f56","56"]], "56"); updateMeta();};
+$("btn-draw").onclick=draw;
+$("btn-again").onclick=draw;
+$("btn-clear").onclick=clearHist;
+$("d3").onclick=()=>setDuration(180);
+$("d5").onclick=()=>setDuration(300);
+$("btn-start").onclick=startTimer;
+$("btn-pause").onclick=pauseTimer;
+$("btn-reset").onclick=()=>resetTimer(false);
+
+document.addEventListener("visibilitychange",()=>{
+  if(document.visibilityState==="visible") lastTick = performance.now();
+});
+
+updateMeta();
+renderHist();
+paintClock();
+</script>
+</body>
+</html>
